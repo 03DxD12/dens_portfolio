@@ -3,7 +3,7 @@
 Welcome to the official repository for my personal portfolio. This website showcases my projects, skills, professional experience, and verified industry credentials as a **4th Year Bachelor of Science in Information Technology** student at **Laguna State Polytechnic University (San Pablo City Campus)** seeking an **On-the-Job Training (OJT)** opportunity.
 
 🔗 **Live Portfolio:** [dens-portfolio-den.vercel.app](https://dens-portfolio-den.vercel.app/) (or [03dxd12.github.io/dens_portfolio/](https://03dxd12.github.io/dens_portfolio/))  
-🐙 **GitHub Profiles:** Primary [@03DxD12](https://github.com/03DxD12) &bull; Secondary [@O323DxD](https://github.com/O323DxD)
+🐙 **GitHub Profiles:** Primary [@03DxD12](https://github.com/03DxD12) &bull; Secondary [@0323DxD](https://github.com/0323DxD)
 
 ---
 
@@ -28,7 +28,19 @@ Welcome to the official repository for my personal portfolio. This website showc
 
 ---
 
-## 📂 Highlighted Projects (15+ Shipped)
+## 📂 Highlighted Projects (17+ Shipped)
+
+### 🎓 [Campus Study Space Finder](https://github.com/03DxD12/Campus-Study-Space-Finder)
+*   **Type:** Data-Driven UX Case Study & Interactive Web Prototype (ITST 306)
+*   **Tech Stack:** UX/UI Design, HTML5, CSS3, JavaScript, Interactive Maps, User Research
+*   **Description:** A data-driven UX case study and responsive web prototype engineered to solve peak-hour student overcrowding and navigation bottlenecks across campus. Features interactive campus floor maps, live occupancy heatmaps, quiet-zone filters, and an outstanding 87.5/100 (Grade A) System Usability Scale (SUS) score.
+*   **Live Preview:** [03dxd12.github.io/Campus-Study-Space-Finder/](https://03dxd12.github.io/Campus-Study-Space-Finder/)
+
+### 📝 [Grade Remarks Generator](https://github.com/03DxD12/grade-remarks)
+*   **Type:** Machine Learning & Predictive EdTech Web Application
+*   **Tech Stack:** PHP, Machine Learning, MySQL, JavaScript, HTML5/CSS3
+*   **Description:** A machine learning-driven web application for educators that evaluates weighted student performance metrics—including attendance, behavior, assignments, quizzes, and exams—to instantly predict standardized remarks, store historical records in MySQL, and identify academic intervention needs in real time.
+*   **Live Preview:** Embedded interactive demo previewable directly in the portfolio.
 
 ### [SIGNHEAR](https://github.com/03DxD12/SIGNHEAR-An-Accessible-and-Inclusive-Science-E-Learning-System/tree/feature/denmhar)
 *   **Type:** Accessible Science E-Learning Capstone System
@@ -125,4 +137,4 @@ The portfolio features verified credentials earned from global technology leader
     *   **Horizontal Filter Swiping:** Category pills snap smoothly along the x-axis with 44px accessible touch targets adhering to Apple Human Interface Guidelines and Google Material Design.
 *   **🌙 Premium Dark Palette:** Luxury navy base (`#040914`) themed with mint neon accents (`#00f5c4`), sky blue (`#38bdf8`), and purple (`#818cf8`).
 *   **🔎 Live Interactive Preview:** Tap any project's **Live Demo** button to immediately preview the live app right inside the portfolio without losing context.
-*   **🏷️ Categorized Badge Filters:** Instant client-side filtering for sorting 15+ projects and verified credentials without full-page reloads.
+*   **🏷️ Categorized Badge Filters:** Instant client-side filtering for sorting 17+ projects and verified credentials without full-page reloads.
