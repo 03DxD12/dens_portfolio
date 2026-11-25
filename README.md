@@ -47,6 +47,11 @@ Welcome to the official repository for my personal portfolio. This website showc
 *   **Description:** An interactive study suite covering Active Directory Domain Services (AD DS), WSUS staged deployment, diagnostic workflows, and server administration commands.
 *   **Live Preview:** [03dxd12.github.io/Finals-414---1st-Sem/](https://03dxd12.github.io/Finals-414---1st-Sem/)
 
+### 📚 [Library Management CMS](https://github.com/03DxD12/library_managementsystem)
+*   **Type:** Laravel 11 Library Content Management System (ITEL 304 Final Project)
+*   **Tech Stack:** Laravel 11, PHP, MySQL, Blade, JavaScript
+*   **Description:** A comprehensive web-based Library CMS allowing librarians to dynamically manage institutional profiles, staff directories, news bulletins, and catalog links with MySQL persistence.
+
 ### 🎓 [Campus Study Space Finder](https://github.com/03DxD12/Campus-Study-Space-Finder)
 *   **Type:** Data-Driven UX Case Study & Interactive Web Prototype (ITST 306)
 *   **Tech Stack:** UX/UI Design, HTML5, CSS3, JavaScript, Interactive Maps, User Research
