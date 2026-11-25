@@ -51,7 +51,7 @@
   --radius-lg: 26px;
   --radius-full: 9999px;
   --transition: 220ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 260ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Base Reset & Box Sizing */
@@ -146,7 +146,7 @@ body.menu-open {
 a {
   color: inherit;
   text-decoration: none;
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 ul {
@@ -421,7 +421,7 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
   cursor: pointer;
   padding: 0;
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
   flex-shrink: 0;
   position: relative;
 }
@@ -463,7 +463,7 @@ h1, h2, h3, h4 {
 
 .nav-toggle.active .ham-mid {
   opacity: 0;
-  transform: scale(0);
+  transform: scale(0.92);
 }
 
 .nav-toggle.active .ham-bot {
@@ -690,7 +690,7 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
   font-size: 0.84rem;
   font-weight: 600;
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
   max-width: 100%;
   box-sizing: border-box;
 }
@@ -748,7 +748,7 @@ h1, h2, h3, h4 {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-soft);
   color: var(--text-secondary);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .quick-icon-btn:hover, .quick-icon-btn:focus-visible {
@@ -1104,7 +1104,7 @@ h1, h2, h3, h4 {
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.25);
   color: var(--accent-cyan);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .terminal-trigger-btn:hover {
@@ -1132,7 +1132,7 @@ h1, h2, h3, h4 {
   border: 1px solid var(--border-soft);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .stack-badge:hover {
@@ -1189,7 +1189,7 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-md);
   background: rgba(10, 24, 48, 0.6);
   border: 1px solid var(--border-soft);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .pillar-card:hover {
@@ -1542,7 +1542,7 @@ h1, h2, h3, h4 {
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-primary);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .skill-badge:hover {
@@ -1644,7 +1644,7 @@ h1, h2, h3, h4 {
   padding: 1.8rem;
   box-shadow: var(--shadow-card);
   backdrop-filter: blur(16px);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .timeline-body-v2:hover {
@@ -1743,6 +1743,7 @@ h1, h2, h3, h4 {
 .project-filter-btn {
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: 0.55rem;
   padding: 0.6rem 1.15rem;
   border-radius: var(--radius-full);
@@ -1752,7 +1753,7 @@ h1, h2, h3, h4 {
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--text-secondary);
-  transition: all var(--transition);
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .filter-count {
@@ -1849,6 +1850,9 @@ h1, h2, h3, h4 {
 .header-gun      { background: linear-gradient(135deg, #311313, #6b2121); }
 .header-grade    { background: linear-gradient(135deg, #0f2b38, #155e75); }
 .header-studyspace { background: linear-gradient(135deg, #064e3b 0%, #0f766e 50%, #0284c7 100%); }
+.header-carrace { background: linear-gradient(135deg, #1e1b4b 0%, #7c2d12 55%, #b91c1c 100%); }
+.header-studydash { background: linear-gradient(135deg, #064e3b 0%, #0d9488 55%, #2563eb 100%); }
+.header-winserver { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%); }
 .header-dental   { background: linear-gradient(135deg, #0c334f, #0284c7); }
 .header-webhive  { background: linear-gradient(135deg, #2e1065, #6d28d9); }
 .header-bus      { background: linear-gradient(135deg, #142a3a, #0369a1); }
@@ -1950,13 +1954,14 @@ h1, h2, h3, h4 {
 .project-btn {
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: 0.45rem;
   padding: 0.55rem 1rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-heading);
   font-size: 0.86rem;
   font-weight: 700;
-  transition: all var(--transition);
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .project-btn-github {
@@ -2030,7 +2035,7 @@ h1, h2, h3, h4 {
   font-size: 0.95rem;
   color: var(--text-primary);
   backdrop-filter: blur(12px);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .cert-search-input:focus {
@@ -2070,6 +2075,7 @@ h1, h2, h3, h4 {
 .filter-btn {
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: 0.45rem;
   padding: 0.55rem 1rem;
   border-radius: var(--radius-full);
@@ -2079,7 +2085,7 @@ h1, h2, h3, h4 {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-secondary);
-  transition: all var(--transition);
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .badge-num {
@@ -2259,7 +2265,7 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-full);
   background: rgba(0, 245, 196, 0.08);
   border: 1px solid rgba(0, 245, 196, 0.25);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .btn-link:hover {
@@ -2427,7 +2433,7 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 0.45rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .edu-card-v2:hover .edu-timeline {
@@ -2537,7 +2543,7 @@ h1, h2, h3, h4 {
   background: rgba(0, 245, 196, 0.12);
   color: var(--accent);
   border: 1px solid rgba(0, 245, 196, 0.25);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .edu-level-tag--secondary {
@@ -2644,7 +2650,7 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-md);
   background: rgba(10, 24, 48, 0.7);
   border: 1px solid var(--border-soft);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .contact-method-card:hover {
@@ -2702,7 +2708,7 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .method-action-btn:hover {
@@ -2793,7 +2799,7 @@ h1, h2, h3, h4 {
   border: 1px solid var(--border-soft);
   color: var(--text-primary);
   font-size: 0.92rem;
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .form-group select option {
@@ -2881,7 +2887,7 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-soft);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .back-to-top-btn:hover {
@@ -2979,7 +2985,7 @@ h1, h2, h3, h4 {
   align-items: center;
   justify-content: center;
   color: var(--text-secondary);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .preview-close-btn:hover {
@@ -3051,7 +3057,7 @@ h1, h2, h3, h4 {
   pointer-events: none;
   opacity: 0;
   transform: translateY(-10px) scale(0.95);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
   backdrop-filter: blur(12px);
 }
 
@@ -3200,7 +3206,7 @@ h1, h2, h3, h4 {
     background: rgba(14, 30, 58, 0.35);
     border: 1px solid rgba(148, 194, 255, 0.08);
     color: var(--text-secondary);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -4459,7 +4465,7 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-md);
   padding: 1.15rem 1.3rem;
   backdrop-filter: blur(12px);
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .resume-skill-card:hover {
@@ -4539,11 +4545,31 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-full);
   font-size: 0.84rem;
   font-weight: 500;
-  transition: all var(--transition);
+  transition: transform var(--transition), opacity var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 .attr-badge:hover {
   background: rgba(129, 140, 248, 0.2);
   border-color: var(--accent-purple);
   transform: translateY(-1px);
+}
+
+
+/* ==========================================================================
+   INTERFACE POLISH (TYPOGRAPHY, TABULAR NUMBERS & HIT TARGETS)
+   ========================================================================== */
+h1, h2, h3, .section-title, .project-title {
+  text-wrap: balance;
+}
+
+.stat-number,
+.filter-count,
+.badge-num,
+.metric-value,
+.cert-search-status {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-link {
+  min-height: 40px;
 }

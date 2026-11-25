@@ -28,7 +28,24 @@ Welcome to the official repository for my personal portfolio. This website showc
 
 ---
 
-## 📂 Highlighted Projects (17+ Shipped)
+## 📂 Highlighted Projects (20+ Shipped)
+
+### 🎮 [Study Dash](https://github.com/0323DxD/Study-Dash)
+*   **Type:** Mobile-First Educational Endless Runner PWA
+*   **Tech Stack:** HTML5, CSS3, JavaScript, Service Worker (PWA)
+*   **Description:** A Subway Surfers-inspired educational runner and exam reviewer featuring 3-lane swipe/keyboard acrobatics, shield power-ups, and offline PWA support.
+
+### 🏎️ [Apex Grand Prix (Car-Race)](https://github.com/03DxD12/Car-Race)
+*   **Type:** Zero-Dependency 2D Arcade Circuit Racing Game
+*   **Tech Stack:** HTML5 Canvas, JavaScript ES6+, Web Audio API
+*   **Description:** A retro-style 2D top-down arcade racing game built in a single self-contained HTML5 file with procedural Web Audio sound effects.
+*   **Live Preview:** [03dxd12.github.io/Car-Race/](https://03dxd12.github.io/Car-Race/)
+
+### 🖥️ [Windows Server Admin Reviewer](https://github.com/03DxD12/Finals-414---1st-Sem)
+*   **Type:** Interactive Study & Practice PWA
+*   **Tech Stack:** HTML5, Tailwind CSS, JavaScript, PWA
+*   **Description:** An interactive study suite covering Active Directory Domain Services (AD DS), WSUS staged deployment, diagnostic workflows, and server administration commands.
+*   **Live Preview:** [03dxd12.github.io/Finals-414---1st-Sem/](https://03dxd12.github.io/Finals-414---1st-Sem/)
 
 ### 🎓 [Campus Study Space Finder](https://github.com/03DxD12/Campus-Study-Space-Finder)
 *   **Type:** Data-Driven UX Case Study & Interactive Web Prototype (ITST 306)
@@ -137,4 +154,4 @@ The portfolio features verified credentials earned from global technology leader
     *   **Horizontal Filter Swiping:** Category pills snap smoothly along the x-axis with 44px accessible touch targets adhering to Apple Human Interface Guidelines and Google Material Design.
 *   **🌙 Premium Dark Palette:** Luxury navy base (`#040914`) themed with mint neon accents (`#00f5c4`), sky blue (`#38bdf8`), and purple (`#818cf8`).
 *   **🔎 Live Interactive Preview:** Tap any project's **Live Demo** button to immediately preview the live app right inside the portfolio without losing context.
-*   **🏷️ Categorized Badge Filters:** Instant client-side filtering for sorting 17+ projects and verified credentials without full-page reloads.
+*   **🏷️ Categorized Badge Filters:** Instant client-side filtering for sorting 20+ projects and verified credentials without full-page reloads.
