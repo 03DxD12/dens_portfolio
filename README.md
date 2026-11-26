@@ -70,7 +70,7 @@ Welcome to the official repository for my personal portfolio. This website showc
 *   **Description:** An accessible and inclusive Science e-learning system for Grades 4 to 6 learners with hearing impairment. It combines sign-language-supported materials, assessments, learning activities, camera-based sign recognition, learner progress monitoring, and role-protected administration.
 *   **Repository:** Private; access is limited to authorized collaborators.
 
-### 💎 [ChAcrie Charms](https://github.com/03DxD12/charmstore)
+### 💎 [Chérie Charms](https://github.com/03DxD12/charmstore)
 *   **Type:** Boutique Jewelry E-Commerce & Interactive Bracelet Builder
 *   **Tech Stack:** HTML5, CSS3 Glassmorphism, Vanilla JavaScript, LocalStorage
 *   **Description:** A bespoke boutique jewelry e-commerce platform and interactive custom bracelet builder. Customers can browse curated charm collections, filter by style, mix and match charms on a live virtual bracelet strand, calculate order totals, and checkout through an elegant glassmorphic shopping bag.
