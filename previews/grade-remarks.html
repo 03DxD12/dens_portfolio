@@ -258,17 +258,22 @@
       const saveRecords = (records) => localStorage.setItem(storageKey, JSON.stringify(records));
 
       const renderRecords = () => {
-        recordsBody.innerHTML = loadRecords()
-          .map(
-            (record) => `
-              <tr>
-                <td>${record.student}</td>
-                <td>${record.score}</td>
-                <td><span class="pill">${record.remark}</span></td>
-              </tr>
-            `
-          )
-          .join("");
+        recordsBody.replaceChildren(
+          ...loadRecords().map((record) => {
+            const tr = document.createElement("tr");
+            const tdStudent = document.createElement("td");
+            tdStudent.textContent = record.student;
+            const tdScore = document.createElement("td");
+            tdScore.textContent = record.score;
+            const tdRemark = document.createElement("td");
+            const pill = document.createElement("span");
+            pill.className = "pill";
+            pill.textContent = record.remark;
+            tdRemark.appendChild(pill);
+            tr.append(tdStudent, tdScore, tdRemark);
+            return tr;
+          })
+        );
       };
 
       form.addEventListener("submit", (event) => {

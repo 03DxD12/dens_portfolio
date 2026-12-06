@@ -1,3 +1,5 @@
+const UPSTREAM_CONTACT_URL = "https://api.web3forms.com/submit";
+
 const ALLOWED_ORIGINS = new Set([
   "https://dens-portfolio-den.vercel.app",
   "https://03dxd12.github.io",
@@ -7,10 +9,23 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:3000"
 ]);
 
-// Sliding-window rate limiter per IP (best-effort in-memory for serverless warm instances)
+// Sliding-window rate limiter & short-lived idempotency cache (in-memory per warm instance)
 const RATE_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 5;
+const IDEMPOTENCY_TTL_MS = 30_000;
 const rateBuckets = new Map();
+const recentSubmissions = new Map();
+
+const SENSITIVE_KEYS = new Set(["authorization", "cookie", "set-cookie", "access_key", "token", "secret", "password"]);
+
+export function redactSensitive(input) {
+  if (!input || typeof input !== "object") return input;
+  const out = {};
+  for (const [k, v] of Object.entries(input)) {
+    out[k] = SENSITIVE_KEYS.has(k.toLowerCase()) ? "[REDACTED]" : v;
+  }
+  return out;
+}
 
 function getClientIp(req) {
   const forwarded = req.headers["x-forwarded-for"];
@@ -29,6 +44,16 @@ function isRateLimited(ip) {
   }
   timestamps.push(now);
   rateBuckets.set(ip, timestamps);
+  return false;
+}
+
+function isDuplicateSubmission(key) {
+  const now = Date.now();
+  for (const [k, ts] of recentSubmissions.entries()) {
+    if (now - ts >= IDEMPOTENCY_TTL_MS) recentSubmissions.delete(k);
+  }
+  if (recentSubmissions.has(key)) return true;
+  recentSubmissions.set(key, now);
   return false;
 }
 
@@ -116,11 +141,16 @@ export default async function handler(req, res) {
     return res.status(400).json({ success: false, message: "Input exceeds maximum length" });
   }
 
+  const idempotencyKey = `${ip}:${cleanEmail.toLowerCase()}:${cleanMessage.slice(0, 80)}`;
+  if (isDuplicateSubmission(idempotencyKey)) {
+    return res.status(200).json({ success: true, deduplicated: true });
+  }
+
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 8000);
 
   try {
-    const upstream = await fetch("https://api.web3forms.com/submit", {
+    const upstream = await fetch(UPSTREAM_CONTACT_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       signal: controller.signal,

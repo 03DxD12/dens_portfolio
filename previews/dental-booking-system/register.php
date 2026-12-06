@@ -1,18 +1,33 @@
 <?php
 include 'config.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = $_POST['name'];
-    $email = $_POST['email'];
-    $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
-    $phone = $_POST['phone'];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $rawPassword = $_POST['password'] ?? '';
+    $phone = trim($_POST['phone'] ?? '');
 
-    $sql = "INSERT INTO users (name, email, password, phone) VALUES ('$name', '$email', '$password', '$phone')";
+    if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($rawPassword) < 8 || $phone === '') {
+        http_response_code(400);
+        echo "Invalid registration details.";
+        exit;
+    }
 
-    if ($conn->query($sql) === TRUE) {
-        echo "Registration successful!";
+    $password = password_hash($rawPassword, PASSWORD_BCRYPT);
+
+    $stmt = $conn->prepare("INSERT INTO users (name, email, password, phone) VALUES (?, ?, ?, ?)");
+    if ($stmt) {
+        $stmt->bind_param("ssss", $name, $email, $password, $phone);
+        if ($stmt->execute()) {
+            echo "Registration successful!";
+        } else {
+            http_response_code(500);
+            echo "Unable to complete registration. Please try again.";
+        }
+        $stmt->close();
     } else {
-        echo "Error: " . $sql . "<br>" . $conn->error;
+        http_response_code(500);
+        echo "Unable to process request.";
     }
 }
 ?>
