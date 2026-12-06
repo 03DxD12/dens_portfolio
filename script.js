@@ -598,17 +598,13 @@ document.addEventListener("DOMContentLoaded", () => {
       let delivered = false;
 
       try {
-        const res = await fetch("https://api.web3forms.com/submit", {
+        const res = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           signal: controller.signal,
           body: JSON.stringify({
-            access_key: "b38348f3-e81e-49d4-bc05-b2b5193f495a",
-            from_name: "Denmhar Portfolio",
             name,
             email,
-            replyto: email,
-            subject: `[Portfolio Inquiry] ${subject} from ${name}`,
             inquiry_type: subject,
             message,
             botcheck: honey
