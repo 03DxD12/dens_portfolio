@@ -594,11 +594,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
       let delivered = false;
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/denmhardimaculangan12@gmail.com", {
+        const res = await fetch("https://formsubmit.co/ajax/38c9c162fec37d0a42146d331d6accf8", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           signal: controller.signal,
