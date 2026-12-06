@@ -588,12 +588,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (submitBtn) submitBtn.disabled = true;
       if (submitLabel) submitLabel.textContent = "Sending...";
-      if (statusEl) statusEl.textContent = "Sending your message...";
+      if (statusEl) {
+        statusEl.style.color = "var(--text-secondary)";
+        statusEl.textContent = "Sending your message...";
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      let delivered = false;
 
       try {
         const res = await fetch("https://formsubmit.co/ajax/denmhardimaculangan12@gmail.com", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             name,
             email,
@@ -611,20 +619,32 @@ document.addEventListener("DOMContentLoaded", () => {
           throw new Error(data.message || "Form delivery failed");
         }
 
-        showToast("Message sent directly to Denmhar's email!", 4500);
-        if (statusEl) statusEl.textContent = "Message sent! Thanks for reaching out.";
+        delivered = true;
+        showToast("Sent complete! Thanks for reaching out.", 4500);
+        if (submitLabel) submitLabel.textContent = "Message Sent!";
+        if (statusEl) {
+          statusEl.style.color = "var(--accent)";
+          statusEl.textContent = "Sent complete! Your message has been delivered.";
+        }
         contactForm.reset();
+        setTimeout(() => {
+          if (submitLabel) submitLabel.textContent = "Send Message";
+        }, 3000);
       } catch {
         const mailtoSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject} from ${name}`);
         const mailtoBody = encodeURIComponent(
           `Name: ${name}\nEmail: ${email}\nInquiry Type: ${subject}\n\nMessage:\n${message}\n\n---\nSent from dens-portfolio-den.vercel.app`
         );
-        showToast("Direct send unavailable — opening your email client instead.", 4500);
-        if (statusEl) statusEl.textContent = "Opening your email client as a fallback...";
+        showToast("Direct send took too long — opening your email app instead.", 4500);
+        if (statusEl) {
+          statusEl.style.color = "var(--accent-cyan)";
+          statusEl.textContent = "Direct send timed out — opening your email client.";
+        }
         window.location.href = `mailto:denmhardimaculangan12@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
       } finally {
+        clearTimeout(timeoutId);
         if (submitBtn) submitBtn.disabled = false;
-        if (submitLabel) submitLabel.textContent = "Send Message";
+        if (!delivered && submitLabel) submitLabel.textContent = "Send Message";
       }
     });
   }
