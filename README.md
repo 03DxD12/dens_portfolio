@@ -28,7 +28,13 @@ Welcome to the official repository for my personal portfolio. This website showc
 
 ---
 
-## 📂 Highlighted Projects (20+ Shipped)
+## 📂 Highlighted Projects (21+ Shipped)
+
+### 🏫 [K-12 QR Attendance System](https://github.com/03DxD12/k12-qr-attendance-system)
+*   **Type:** Full-Stack QR-Based Student Attendance Management Platform
+*   **Tech Stack:** Vue 3, TypeScript, FastAPI (Python), PostgreSQL / SQLite, Chart.js
+*   **Description:** A modular, role-based K-12 attendance platform supporting daily school gate time-in/time-out, classroom subject monitoring, Argon2id authentication, and automated PDF/Excel reporting.
+*   **Live Preview:** [03dxd12.github.io/k12-qr-attendance-system/](https://03dxd12.github.io/k12-qr-attendance-system/)
 
 ### 🎮 [Study Dash](https://github.com/0323DxD/Study-Dash)
 *   **Type:** Mobile-First Educational Endless Runner PWA
@@ -147,6 +153,11 @@ The portfolio features verified credentials earned from global technology leader
 *   **Certiport / ITS:**
     *   Information Technology Specialist - Software Development (100% Perfect Score: 1000/1000)
     *   Information Technology Specialist - Cloud Computing
+*   **TESDA & Verified Certificates ([Google Drive Vault](https://drive.google.com/drive/folders/1rarSwgqAMgf9cBRREIGSWMaF_c7ra-Vd?usp=sharing)):**
+    *   NC III — Developing Software (DSD)
+    *   NC II — Installing & Configuring Computer Systems
+    *   Introduction to Splunk & Understanding Threats and Attacks
+    *   UX Design For Mobile
 
 ---
 
@@ -159,4 +170,4 @@ The portfolio features verified credentials earned from global technology leader
     *   **Horizontal Filter Swiping:** Category pills snap smoothly along the x-axis with 44px accessible touch targets adhering to Apple Human Interface Guidelines and Google Material Design.
 *   **🌙 Premium Dark Palette:** Luxury navy base (`#040914`) themed with mint neon accents (`#00f5c4`), sky blue (`#38bdf8`), and purple (`#818cf8`).
 *   **🔎 Live Interactive Preview:** Tap any project's **Live Demo** button to immediately preview the live app right inside the portfolio without losing context.
-*   **🏷️ Categorized Badge Filters:** Instant client-side filtering for sorting 20+ projects and verified credentials without full-page reloads.
+*   **🏷️ Categorized Badge Filters:** Instant client-side filtering for sorting 21+ projects and 43 verified credentials without full-page reloads.
