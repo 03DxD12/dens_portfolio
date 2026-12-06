@@ -3107,29 +3107,29 @@
             role="tablist"
             aria-label="Filter certifications"
           >
-            <button class="filter-btn active" data-filter="all">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
               All <span class="badge-num">43</span>
             </button>
-            <button class="filter-btn" data-filter="cisco">
+            <button class="filter-btn" data-filter="cisco" role="tab" aria-selected="false">
               Cisco Academy <span class="badge-num">23</span>
             </button>
-            <button class="filter-btn" data-filter="ibm">
-              IBM SkillsBuild <span class="badge-num">8</span>
+            <button class="filter-btn" data-filter="ibm" role="tab" aria-selected="false">
+              IBM SkillsBuild <span class="badge-num">9</span>
             </button>
-            <button class="filter-btn" data-filter="fortinet">
+            <button class="filter-btn" data-filter="fortinet" role="tab" aria-selected="false">
               Fortinet <span class="badge-num">2</span>
             </button>
-            <button class="filter-btn" data-filter="python-dev">
+            <button class="filter-btn" data-filter="python-dev" role="tab" aria-selected="false">
               Web &amp; Code <span class="badge-num">14</span>
             </button>
-            <button class="filter-btn" data-filter="cybersecurity">
+            <button class="filter-btn" data-filter="cybersecurity" role="tab" aria-selected="false">
               Cybersecurity <span class="badge-num">9</span>
             </button>
-            <button class="filter-btn" data-filter="data-ai">
-              Data &amp; AI <span class="badge-num">7</span>
+            <button class="filter-btn" data-filter="data-ai" role="tab" aria-selected="false">
+              Data &amp; AI <span class="badge-num">10</span>
             </button>
-            <button class="filter-btn" data-filter="professional">
-              Professional &amp; Cloud <span class="badge-num">12</span>
+            <button class="filter-btn" data-filter="professional" role="tab" aria-selected="false">
+              Professional &amp; Cloud <span class="badge-num">18</span>
             </button>
           </div>
 
@@ -5036,6 +5036,8 @@
                   inquiry directly.
                 </p>
 
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+
                 <div class="form-group">
                   <label for="form-name"
                     >Your Name <span class="required">*</span></label
@@ -5044,6 +5046,7 @@
                     type="text"
                     id="form-name"
                     name="name"
+                    autocomplete="name"
                     placeholder="Name"
                     required
                   />
@@ -5057,6 +5060,7 @@
                     type="email"
                     id="form-email"
                     name="email"
+                    autocomplete="email"
                     placeholder="name@example.com"
                     required
                   />
@@ -5113,11 +5117,13 @@
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2.5"
+                    aria-hidden="true"
                   >
                     <line x1="22" y1="2" x2="11" y2="13" />
                     <polygon points="22 2 15 22 11 13 2 9 22 2" />
                   </svg>
                 </button>
+                <p id="contact-form-status" class="form-desc" role="status" aria-live="polite" style="margin-top:0.75rem;min-height:1.25rem;"></p>
               </form>
             </div>
           </div>

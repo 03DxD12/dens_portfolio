@@ -293,11 +293,27 @@ document.addEventListener("DOMContentLoaded", () => {
     window.requestAnimationFrame(updateScrollState);
   }, { passive: true });
 
+  // Sync filter badge counts from DOM cards so counts never drift out of sync
+  const syncFilterCounts = (buttons, cards, filterAttr, cardAttr, countSel, multi) => {
+    buttons.forEach((btn) => {
+      const key = btn.getAttribute(filterAttr);
+      const badge = btn.querySelector(countSel);
+      if (!badge || !key) return;
+      badge.textContent = key === "all"
+        ? cards.length
+        : cards.filter((c) => {
+            const val = c.getAttribute(cardAttr) || "";
+            return multi ? val.split(" ").includes(key) : val === key;
+          }).length;
+    });
+  };
+
   // =========================================================================
   // 5. PROJECT CATEGORY FILTERING
   // =========================================================================
   const projectFilterBtns = document.querySelectorAll(".project-filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
+  const projectCards = Array.from(document.querySelectorAll(".project-card"));
+  syncFilterCounts(projectFilterBtns, projectCards, "data-project-filter", "data-category", ".filter-count", false);
 
   projectFilterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -333,6 +349,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (certGrid) {
     const certCards = Array.from(certGrid.querySelectorAll(".cert-card"));
+    syncFilterCounts(certFilterBtns, certCards, "data-filter", "data-categories", ".badge-num", true);
     const INITIAL_LIMIT = 8;
     let activeFilter = "all";
     let searchQuery = "";
@@ -394,8 +411,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // Filter Buttons
     certFilterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        certFilterBtns.forEach((b) => b.classList.remove("active"));
+        certFilterBtns.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
         activeFilter = btn.getAttribute("data-filter") || "all";
         isExpanded = false;
         renderCertifications();
@@ -539,31 +560,72 @@ document.addEventListener("DOMContentLoaded", () => {
   // =========================================================================
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
-    contactForm.addEventListener("submit", (e) => {
+    const submitBtn = document.getElementById("contact-submit-btn");
+    const submitLabel = submitBtn ? submitBtn.querySelector("span") : null;
+    const statusEl = document.getElementById("contact-form-status");
+
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const name = document.getElementById("form-name").value.trim();
       const email = document.getElementById("form-email").value.trim();
       const subject = document.getElementById("form-subject").value;
       const message = document.getElementById("form-message").value.trim();
+      const honeyInput = contactForm.querySelector('input[name="_honey"]');
+      const honey = honeyInput ? honeyInput.value : "";
 
       if (!name || !email || !message) {
         showToast("Please fill in all required fields.");
+        if (statusEl) statusEl.textContent = "Please fill in all required fields.";
         return;
       }
 
-      // Build Mailto String
-      const mailtoSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject} from ${name}`);
-      const mailtoBody = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nInquiry Type: ${subject}\n\nMessage:\n${message}\n\n---\nSent from dens-portfolio-den.vercel.app`
-      );
-      const mailtoUrl = `mailto:denmhardimaculangan12@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast("Please enter a valid email address.");
+        if (statusEl) statusEl.textContent = "Please enter a valid email address.";
+        return;
+      }
 
-      showToast("Opening email client... Thanks for connecting!", 4000);
-      window.location.href = mailtoUrl;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Sending...";
+      if (statusEl) statusEl.textContent = "Sending your message...";
 
-      // Reset form
-      contactForm.reset();
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/denmhardimaculangan12@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            _subject: `[Portfolio Inquiry] ${subject} from ${name}`,
+            inquiry_type: subject,
+            message,
+            _honey: honey,
+            _template: "table"
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "Form delivery failed");
+        }
+
+        showToast("Message sent directly to Denmhar's email!", 4500);
+        if (statusEl) statusEl.textContent = "Message sent! Thanks for reaching out.";
+        contactForm.reset();
+      } catch {
+        const mailtoSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject} from ${name}`);
+        const mailtoBody = encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\nInquiry Type: ${subject}\n\nMessage:\n${message}\n\n---\nSent from dens-portfolio-den.vercel.app`
+        );
+        showToast("Direct send unavailable — opening your email client instead.", 4500);
+        if (statusEl) statusEl.textContent = "Opening your email client as a fallback...";
+        window.location.href = `mailto:denmhardimaculangan12@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = "Send Message";
+      }
     });
   }
 
