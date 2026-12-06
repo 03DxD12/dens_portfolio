@@ -594,28 +594,29 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
       let delivered = false;
 
       try {
-        const res = await fetch("https://formsubmit.co/ajax/38c9c162fec37d0a42146d331d6accf8", {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           signal: controller.signal,
           body: JSON.stringify({
+            access_key: "b38348f3-e81e-49d4-bc05-b2b5193f495a",
+            from_name: "Denmhar Portfolio",
             name,
             email,
-            _replyto: email,
-            _subject: `[Portfolio Inquiry] ${subject} from ${name}`,
+            replyto: email,
+            subject: `[Portfolio Inquiry] ${subject} from ${name}`,
             inquiry_type: subject,
             message,
-            _honey: honey,
-            _template: "table"
+            botcheck: honey
           })
         });
 
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === "false" || data.success === false) {
+        if (!res.ok || !data.success) {
           throw new Error(data.message || "Form delivery failed");
         }
 
